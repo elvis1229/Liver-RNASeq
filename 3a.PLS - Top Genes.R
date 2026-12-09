@@ -1,5 +1,5 @@
 ## ====== COMPONENT 1 ========== ##
-===================================
+# ===================================
 comp1_scores <- plsda_res$variates$X[, 1]
 
 # Make sure ordering matches Xf rows
@@ -9,6 +9,7 @@ suppressPackageStartupMessages({
   library(tidyverse)
   library(broom)
   library(org.Mm.eg.db)
+  library(clusterProfiler)
 })
 
 strip_ens_version <- function(x) sub("\\..*$", "", x)
@@ -58,7 +59,10 @@ ggplot(top_genes,
   coord_flip() +
   scale_fill_manual(
     values = c("TRUE" = "#0072B2", "FALSE" = "red"),
-    labels = c("Negative", "Positive"),
+    labels = c(
+  "TRUE" = "Positive",
+  "FALSE" = "Negative"
+),
     name = "Loading Direction"
   ) +
   labs(
